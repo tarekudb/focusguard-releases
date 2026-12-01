@@ -1,7 +1,7 @@
 {
- "code": 96,
- "name": "1.96",
- "notes": "New: when the app opens and a newer version exists, an update message appears (Update now / Later). The update check now also runs every time the app is opened.",
- "notes_bn": "নতুন: অ্যাপ খুললে নতুন সংস্করণ থাকলে আপডেট বার্তা আসবে (এখনই আপডেট / পরে)। অ্যাপ খোলার সময়ও এখন আপডেট চেক হয়।",
- "sha256": "e38c9324db14263697410366024d41475a269a26bbc86c67ea83b42e24a3d9a1"
+ "code": 101,
+ "name": "1.101",
+ "notes": "New: phishing & scam site block with a warning notification. Fix: the power menu block now works on Realme phones. The app now carries a smaller starter list and downloads the full block lists on the first good network.",
+ "notes_bn": "নতুন: ফিশিং ও স্ক্যাম সাইট ব্লক, সতর্কবার্তাসহ। সংশোধন: Realme ফোনে পাওয়ার মেনু ব্লক এখন কাজ করে। অ্যাপ এখন ছোট তালিকা নিয়ে আসে এবং প্রথম ভালো নেটওয়ার্কে পূর্ণ ব্লক তালিকা নামায়।",
+ "sha256": "8ed94603d3a62879cfeab04418d3dd53d401a5e921ba22c6a07b1a0b23f9d2f0"
 }
