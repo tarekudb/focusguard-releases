@@ -5,137 +5,312 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FocusGuard — ফোনের নিয়ন্ত্রণ আবার আপনার হাতে</title>
 <meta name="description" content="বিজ্ঞাপন ও অ্যাডাল্ট ব্লক, মাইন্ডফুল ব্যবহার, ফোন লক ও অ্যাপ ব্লক। প্রথম ৩০ দিন সব ফিচার ফ্রি।">
+<meta name="theme-color" content="#07130e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;700&family=Tiro+Bangla&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b1a14;--card:#12261d;--line:#1d3a2c;--g:#00a859;--g2:#7be3ae;--tx:#eaf5ee;--mu:#9bb5a6}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.65 "Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif}
-.w{max-width:760px;margin:0 auto;padding:0 16px}
-h1{font-size:30px;line-height:1.3;margin:12px 0}
-h2{font-size:22px;margin:0 0 10px}
-.hero{padding:36px 0 24px;text-align:center}
-.logo{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:var(--g2)}
-.logo i{width:38px;height:38px;border-radius:11px;background:var(--g);display:grid;place-items:center;color:#fff;font-style:normal}
+:root{
+  --bg:#07130e;--bg2:#0b1d15;--card:#102a1f;--card2:#14352a;--line:#1f4434;
+  --g:#00a859;--g2:#34d985;--g3:#9bf0c3;--tx:#eef8f2;--mu:#a3bfb0;
+  --head:"Tiro Bangla","Noto Serif Bengali",serif;
+  --body:"Noto Serif Bengali","Tiro Bangla",serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.75 var(--body);overflow-x:hidden}
+img{max-width:100%;display:block}
+.w{max-width:980px;margin:0 auto;padding:0 18px;position:relative}
+h1,h2,h3{font-family:var(--head);font-weight:400;margin:0}
+h1{font-size:clamp(34px,8vw,60px);line-height:1.25}
+h2{font-size:clamp(26px,5.5vw,38px);line-height:1.3;text-align:center}
+.grad{background:linear-gradient(90deg,var(--g2),#c6ffe0);-webkit-background-clip:text;background-clip:text;color:transparent}
 .mu{color:var(--mu)}
-.btn{display:inline-block;background:var(--g);color:#fff;text-decoration:none;font-weight:700;padding:15px 26px;border-radius:14px;font-size:18px;box-shadow:0 6px 18px #00a85955}
-.btn:active{transform:scale(.98)}
-.badge{display:inline-block;background:#00a8591f;color:var(--g2);border:1px solid #00a85966;border-radius:99px;padding:3px 12px;font-size:14px;margin-bottom:6px}
-.meta{font-size:14px;color:var(--mu);margin-top:10px}
-.sec{padding:26px 0;border-top:1px solid var(--line)}
-.feat{display:flex;gap:18px;align-items:center;margin:22px 0}
-.feat:nth-child(even){flex-direction:row-reverse}
-.feat img{width:150px;border-radius:18px;border:3px solid #26453a;flex:none}
-.feat h3{margin:0 0 4px;font-size:19px;color:var(--g2)}
+.c{text-align:center}
+
+/* background glow */
+.glows{position:absolute;top:0;left:0;right:0;height:900px;overflow:hidden;pointer-events:none;z-index:0}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;pointer-events:none;z-index:0}
+.g1{width:380px;height:380px;background:#00a85966;top:-80px;left:-120px}
+.g2{width:340px;height:340px;background:#14b87a40;top:260px;right:-140px}
+
+/* nav */
+nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0;position:relative;z-index:2}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--head);font-size:23px}
+.logo svg{width:38px;height:38px}
+.navbtn{font-size:14px;color:var(--g3);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 16px}
+
+/* hero */
+.hero{padding:18px 0 40px;text-align:center;position:relative;overflow:hidden}
+.pill{display:inline-flex;gap:8px;align-items:center;background:#00a8591c;border:1px solid #00a85970;color:var(--g3);border-radius:99px;padding:5px 16px;font-size:14px;margin:12px 0 16px}
+.pill b{width:8px;height:8px;border-radius:50%;background:var(--g2);box-shadow:0 0 0 0 #34d985aa;animation:pulse 1.8s infinite}
+.hero p.lead{max-width:560px;margin:16px auto 26px;color:var(--mu);font-size:18px}
+.btn{display:inline-flex;gap:10px;align-items:center;background:linear-gradient(180deg,#14c978,#00a859);color:#fff;text-decoration:none;font-weight:700;font-size:19px;padding:16px 32px;border-radius:16px;box-shadow:0 10px 30px #00a85966,inset 0 1px 0 #ffffff55;animation:pulseBtn 2.4s infinite}
+.btn:active{transform:scale(.97)}
+.btn svg{width:22px;height:22px}
+.meta{font-size:14px;color:var(--mu);margin-top:12px}
+.stage{position:relative;margin:36px auto 0;height:520px;max-width:520px}
+.phone{position:absolute;border-radius:34px;border:7px solid #030806;background:#030806;overflow:hidden;box-shadow:0 30px 60px #000a,0 0 0 1px #2c5b47}
+.phone img{width:100%;height:100%;object-fit:cover}
+.phone::after{content:"";position:absolute;top:7px;left:50%;transform:translateX(-50%);width:62px;height:9px;border-radius:9px;background:#030806}
+.p-main{width:236px;height:490px;left:50%;top:0;transform:translateX(-50%);z-index:3;animation:float 6s ease-in-out infinite}
+.p-l{width:176px;height:366px;left:2%;top:90px;transform:rotate(-8deg);z-index:2;opacity:.95;animation:float 7s ease-in-out infinite .6s}
+.p-r{width:176px;height:366px;right:2%;top:90px;transform:rotate(8deg);z-index:2;opacity:.95;animation:float 7s ease-in-out infinite 1.2s}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 0}
+.stat{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:14px 8px;text-align:center}
+.stat b{display:block;font-family:var(--head);font-size:clamp(20px,5vw,30px);color:var(--g2);font-weight:400;line-height:1.3}
+.stat span{font-size:13px;color:var(--mu);line-height:1.4;display:block}
+
+/* sections */
+.sec{padding:56px 0 8px;position:relative}
+.sub{max-width:560px;margin:10px auto 0;color:var(--mu);text-align:center}
+.problem{margin-top:56px;background:linear-gradient(135deg,#123424,#0c2118);border:1px solid var(--line);border-radius:24px;padding:28px 22px;text-align:center}
+.problem h2{font-size:clamp(24px,5vw,34px)}
+.problem p{max-width:560px;margin:12px auto 0;color:var(--mu)}
+
+.feat{display:flex;align-items:center;gap:30px;margin:54px 0}
+.feat.rev{flex-direction:row-reverse}
+.feat .pw{flex:none;width:210px;position:relative}
+.feat .pw::before{content:"";position:absolute;inset:-20px;background:radial-gradient(circle,#00a85955,transparent 65%);z-index:0}
+.feat .phone{position:relative;width:210px;height:437px;z-index:1}
+.feat .tx{flex:1}
+.ico{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#14c978,#00864a);display:grid;place-items:center;margin-bottom:12px;box-shadow:0 8px 20px #00a85955}
+.ico svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.feat h3{font-size:clamp(24px,5vw,30px);margin-bottom:8px;color:var(--g3)}
 .feat p{margin:0;color:var(--tx)}
-.note{font-size:14px;color:var(--mu)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
-ol{padding-left:22px;margin:8px 0}
-li{margin:6px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.grid div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px}
-a{color:var(--g2)}
-footer{padding:26px 0 40px;text-align:center;color:var(--mu);font-size:14px}
-@media(max-width:520px){.feat,.feat:nth-child(even){flex-direction:column;text-align:center}.feat img{width:190px}h1{font-size:26px}}
+.note{display:block;font-size:14px;color:var(--mu);margin-top:10px;padding-left:12px;border-left:3px solid var(--g)}
+
+/* gallery */
+.gal{display:flex;gap:16px;overflow-x:auto;padding:10px 18px 24px;margin:0 -18px;scroll-snap-type:x mandatory}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{margin:0;flex:none;width:170px;text-align:center;scroll-snap-align:center}
+.gal .phone{position:relative;width:170px;height:354px}
+.gal figcaption{font-size:14px;color:var(--mu);margin-top:10px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 16px}
+.step i{font-style:normal;font-family:var(--head);width:38px;height:38px;border-radius:50%;background:var(--g);display:grid;place-items:center;font-size:20px;margin-bottom:10px}
+.step b{display:block;font-family:var(--head);font-weight:400;font-size:20px;margin-bottom:4px}
+.step span{font-size:15px;color:var(--mu);line-height:1.6;display:block}
+
+/* offer */
+.offer{margin-top:56px;border-radius:26px;padding:34px 22px;text-align:center;background:radial-gradient(circle at 50% 0%,#14c97855,transparent 60%),linear-gradient(180deg,#123b2a,#0b2318);border:1px solid #1f6b48;box-shadow:0 20px 50px #00a8592e}
+.offer .big{font-family:var(--head);font-size:clamp(46px,12vw,78px);line-height:1.1;color:var(--g2)}
+.offer ul{list-style:none;padding:0;margin:18px auto 24px;max-width:420px;text-align:left}
+.offer li{padding:6px 0 6px 30px;position:relative;color:var(--tx)}
+.offer li::before{content:"✓";position:absolute;left:0;top:6px;width:22px;height:22px;border-radius:50%;background:var(--g);display:grid;place-items:center;font-size:13px;color:#fff;line-height:22px;text-align:center}
+
+/* faq */
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0;padding:0 16px}
+summary{cursor:pointer;padding:14px 0;font-family:var(--head);font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--g2);font-size:24px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 14px;color:var(--mu);font-size:16px}
+a{color:var(--g3)}
+
+footer{padding:40px 0 110px;text-align:center;color:var(--mu);font-size:14px}
+
+/* sticky bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#07130ee6;backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;justify-content:center;transform:translateY(110%);transition:transform .35s}
+.bar.on{transform:none}
+.bar span{font-family:var(--head);font-size:17px}
+.bar .btn{padding:10px 20px;font-size:16px;animation:none;border-radius:12px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -12px}}
+@keyframes pulse{70%{box-shadow:0 0 0 9px #34d98500}100%{box-shadow:0 0 0 0 #34d98500}}
+@keyframes pulseBtn{0%,100%{box-shadow:0 10px 30px #00a85966,inset 0 1px 0 #ffffff55}50%{box-shadow:0 10px 44px #00d06f99,inset 0 1px 0 #ffffff55}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+@media(max-width:640px){
+  .feat,.feat.rev{flex-direction:column;text-align:center;gap:22px}
+  .feat .ico{margin-left:auto;margin-right:auto}
+  .note{text-align:left}
+  .steps{grid-template-columns:1fr}
+  .stage{height:430px}
+  .p-main{width:200px;height:416px}
+  .p-l,.p-r{width:140px;height:292px;top:80px}
+}
 </style>
 </head>
 <body>
-<div class="w">
 
-<section class="hero">
-  <div class="logo"><i>✓</i> FocusGuard</div>
-  <h1>ফোনের নিয়ন্ত্রণ<br>আবার আপনার হাতে</h1>
-  <p class="mu">বিজ্ঞাপন ও অ্যাডাল্ট ব্লক, মাইন্ডফুল ব্যবহার, ফোন লক ও অ্যাপ ব্লক, সব এক অ্যাপে।</p>
-  <span class="badge">প্রথম ৩০ দিন সব ফিচার ফ্রি</span><br>
-  <a id="dl" class="btn" href="https://github.com/tarekudb/focusguard-releases/releases/latest/download/FocusGuard.apk">⬇ ফ্রি ডাউনলোড (APK)</a>
-  <div class="meta" id="ver">Android · সরাসরি APK</div>
-</section>
+<div class="glows"><div class="glow g1"></div><div class="glow g2"></div></div>
 
-<section class="sec">
-  <h2>কী কী করে</h2>
-
-  <div class="feat">
-    <img src="img/adult.jpg" alt="অ্যাডাল্ট কনটেন্ট ব্লক" loading="lazy">
-    <div><h3>অ্যাডাল্ট ব্লক</h3>
-    <p>যেকোনো ব্রাউজারে অ্যাডাল্ট সাইট খুললে বা সার্চ করলে ফোন ৩০ মিনিট লক হয়। সুরক্ষা সবসময় চালু থাকে, বন্ধ করার সুযোগ নেই।</p></div>
-  </div>
-
-  <div class="feat">
-    <img src="img/ads.jpg" alt="বিজ্ঞাপন ব্লক" loading="lazy">
-    <div><h3>বিজ্ঞাপন ব্লক</h3>
-    <p>অ্যাপ ও ব্রাউজারের বেশিরভাগ বিজ্ঞাপন ও ট্র্যাকার আটকায়, আর আজ কতগুলো আটকালো তা দেখায়।</p>
-    <p class="note">YouTube-এর ভিডিও বিজ্ঞাপন এবং Facebook/Instagram-এর নিজস্ব বিজ্ঞাপন আটকাতে পারে না।</p></div>
-  </div>
-
-  <div class="feat">
-    <img src="img/mindful.jpg" alt="মাইন্ডফুল এন্ট্রি" loading="lazy">
-    <div><h3>মাইন্ডফুল ব্যবহার</h3>
-    <p>বেছে নেওয়া অ্যাপ খোলার আগে ২০ সেকেন্ডের বিরতি। তারপর কতক্ষণ ব্যবহার করবেন নিজেই ঠিক করেন। সময় শেষ হলে হোমে ফিরিয়ে আনা হয়।</p></div>
-  </div>
-
-  <div class="feat">
-    <img src="img/home.jpg" alt="কুইক লক ও শিডিউল" loading="lazy">
-    <div><h3>ফোন লক</h3>
-    <p>কুইক লক দিয়ে এখনই, অথবা শিডিউল দিয়ে দিন ও সময় অনুযায়ী নিজে থেকে ফোন লক। পরবর্তী লক কখন তা হোমেই দেখা যায়।</p></div>
-  </div>
-
-  <div class="feat">
-    <img src="img/time.jpg" alt="অ্যাপ ব্লক" loading="lazy">
-    <div><h3>অ্যাপ ব্লক</h3>
-    <p>ফোকাস মোডে বেছে নেওয়া অ্যাপ নির্দিষ্ট সময়ের জন্য ব্লক করুন, আর ব্যবহারের সময়সীমা নিজে ঠিক করুন।</p></div>
-  </div>
-
-  <div class="card">
-    <b>আরও আছে:</b>
-    <div class="grid" style="margin-top:8px">
-      <div>ফিশিং ও স্ক্যাম সতর্কতা</div><div>স্ক্রিন টাইম রিপোর্ট</div>
-      <div>লক্ষ্য (Goal) কাউন্টডাউন</div><div>বাংলা ও English</div>
+<header class="w">
+  <nav>
+    <div class="logo">
+      <svg viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#0e5a38"/><path d="M24 9l12 4.6v9.2c0 7.6-5 13.4-12 16.2-7-2.8-12-8.6-12-16.2v-9.2L24 9z" fill="#00a859"/><path d="M18.4 24.2l4.2 4.2 7.4-8.6" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      FocusGuard
     </div>
+    <a class="navbtn" href="#faq">প্রশ্নোত্তর</a>
+  </nav>
+
+  <section class="hero">
+    <span class="pill"><b></b> প্রথম ৩০ দিন সব ফিচার ফ্রি</span>
+    <h1>ফোনের নিয়ন্ত্রণ<br><span class="grad">আবার আপনার হাতে</span></h1>
+    <p class="lead">বিজ্ঞাপন ও অ্যাডাল্ট ব্লক, মাইন্ডফুল ব্যবহার, ফোন লক ও অ্যাপ ব্লক, সব এক অ্যাপে।</p>
+    <a class="btn dl" href="https://github.com/tarekudb/focusguard-releases/releases/latest/download/FocusGuard.apk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
+      ফ্রি ডাউনলোড করুন
+    </a>
+    <div class="meta" id="ver">Android · সরাসরি APK</div>
+
+    <div class="stage">
+      <div class="phone p-l"><img src="img/mindful.jpg" alt="মাইন্ডফুল এন্ট্রি"></div>
+      <div class="phone p-r"><img src="img/ads.jpg" alt="বিজ্ঞাপন ব্লক"></div>
+      <div class="phone p-main"><img src="img/home.jpg" alt="FocusGuard হোম"></div>
+    </div>
+  </section>
+
+  <div class="stats rv">
+    <div class="stat"><b>২৮ লক্ষ+</b><span>অ্যাডাল্ট ডোমেইন<br>ব্লক তালিকায়</span></div>
+    <div class="stat"><b>২০ লক্ষ+</b><span>বিজ্ঞাপন ও ট্র্যাকার<br>ব্লক তালিকায়</span></div>
+    <div class="stat"><b>৩০ দিন</b><span>সব ফিচার<br>সম্পূর্ণ ফ্রি</span></div>
   </div>
-</section>
 
-<section class="sec">
-  <h2>ইনস্টল করবেন যেভাবে</h2>
-  <p class="note">FocusGuard এখনো Google Play Store-এ নেই। এটি সরাসরি APK হিসেবে দেওয়া হচ্ছে, তাই ফোন একবার জিজ্ঞেস করবে।</p>
-  <ol>
-    <li>উপরের <b>ডাউনলোড</b> বোতাম চাপুন।</li>
-    <li>ডাউনলোড শেষে ফাইলটি খুলুন। "এই উৎস থেকে ইনস্টল" জিজ্ঞেস করলে <b>অনুমতি দিন</b>।</li>
-    <li>Play Protect সতর্ক করলে <b>"যেভাবেই হোক ইনস্টল"</b> (Install anyway) বেছে নিন।</li>
-    <li>অ্যাপ খুলে সেটআপ ধাপগুলো অনুসরণ করুন। কিছু সুরক্ষা চালাতে <b>অ্যাক্সেসিবিলিটি</b> অনুমতি লাগে। অ্যাপ নিজেই দেখিয়ে দেবে কীভাবে দিতে হয়।</li>
-  </ol>
-</section>
-
-<section class="sec">
-  <h2>ফ্রি ট্রায়াল ও সাবস্ক্রিপশন</h2>
-  <div class="card">
-    <p style="margin:0">প্রথম <b>৩০ দিন সব ফিচার সম্পূর্ণ ফ্রি</b>। এরপর ব্যবহার চালিয়ে যেতে সাবস্ক্রিপশন লাগবে। ফ্রি ট্রায়াল প্রতিটি ফোনে একবারই পাওয়া যায়, অ্যাপ মুছে আবার ইনস্টল করলে নতুন ট্রায়াল শুরু হয় না। সাবস্ক্রিপশন ফেরতযোগ্য নয়।</p>
+  <div class="problem rv">
+    <h2>ফোন হাতে নিলেন "এক মিনিটের জন্য"।<br>ফিরে তাকাতেই এক ঘণ্টা শেষ।</h2>
+    <p>ইচ্ছাশক্তি একা সবসময় জেতে না। FocusGuard আপনার হয়ে সীমা টেনে দেয়, যাতে সময়টা আপনার নিজের কাজেই থাকে।</p>
   </div>
-</section>
 
-<section class="sec">
-  <h2>যোগাযোগ ও সাপোর্ট</h2>
-  <p>সমস্যা বা পরামর্শ জানাতে ইমেইল করুন: <a href="mailto:torikulislam11994@gmail.com?subject=FocusGuard%20Support">torikulislam11994@gmail.com</a></p>
-</section>
+  <section class="sec">
+    <h2 class="rv">যা যা পাবেন</h2>
+    <p class="sub rv">পাঁচটি শক্তিশালী সুরক্ষা, একটি সহজ অ্যাপে।</p>
 
+    <div class="feat rv">
+      <div class="pw"><div class="phone"><img src="img/adult.jpg" alt="অ্যাডাল্ট ব্লক" loading="lazy"></div></div>
+      <div class="tx">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.4 8.2-8 9.5C7.4 20.2 4 17 4 12V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>অ্যাডাল্ট ব্লক</h3>
+        <p>যেকোনো ব্রাউজারে অ্যাডাল্ট সাইট খুললে বা সার্চ করলে ফোন ৩০ মিনিট লক হয়ে যায়। সুরক্ষা সবসময় চালু থাকে, বন্ধ করার কোনো সুযোগ নেই।</p>
+      </div>
+    </div>
+
+    <div class="feat rev rv">
+      <div class="pw"><div class="phone"><img src="img/ads.jpg" alt="বিজ্ঞাপন ব্লক" loading="lazy"></div></div>
+      <div class="tx">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div>
+        <h3>বিজ্ঞাপন ব্লক</h3>
+        <p>অ্যাপ ও ব্রাউজারের বেশিরভাগ বিজ্ঞাপন ও ট্র্যাকার আটকায়। আজ কতগুলো আটকালো, তা নিজের চোখেই দেখতে পাবেন।</p>
+        <span class="note">YouTube-এর ভিডিও বিজ্ঞাপন এবং Facebook/Instagram-এর নিজস্ব বিজ্ঞাপন এটি আটকাতে পারে না।</span>
+      </div>
+    </div>
+
+    <div class="feat rv">
+      <div class="pw"><div class="phone"><img src="img/mindful.jpg" alt="মাইন্ডফুল এন্ট্রি" loading="lazy"></div></div>
+      <div class="tx">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg></div>
+        <h3>মাইন্ডফুল ব্যবহার</h3>
+        <p>বেছে নেওয়া অ্যাপ খোলার আগে ১০ সেকেন্ডের বিরতি। তারপর কতক্ষণ ব্যবহার করবেন, নিজেই ঠিক করুন। সময় শেষ হলে আপনাকে হোমে ফিরিয়ে আনা হয়।</p>
+      </div>
+    </div>
+
+    <div class="feat rev rv">
+      <div class="pw"><div class="phone"><img src="img/home.jpg" alt="কুইক লক ও শিডিউল" loading="lazy"></div></div>
+      <div class="tx">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
+        <h3>ফোন লক</h3>
+        <p>কুইক লক দিয়ে এখনই ফোন লক করুন, অথবা শিডিউল দিয়ে দিন ও সময় অনুযায়ী নিজে থেকেই লক। পরবর্তী লক কখন, তা হোমেই দেখা যায়।</p>
+      </div>
+    </div>
+
+    <div class="feat rv">
+      <div class="pw"><div class="phone"><img src="img/time.jpg" alt="অ্যাপ ব্লক" loading="lazy"></div></div>
+      <div class="tx">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg></div>
+        <h3>অ্যাপ ব্লক</h3>
+        <p>ফোকাস মোডে বেছে নেওয়া অ্যাপ নির্দিষ্ট সময়ের জন্য ব্লক করুন, আর ব্যবহারের সময়সীমা নিজের হাতে ঠিক করুন।</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2 class="rv">আরও যা আছে</h2>
+    <div class="gal rv">
+      <figure><div class="phone"><img src="img/phish.jpg" alt="ফিশিং ও স্ক্যাম" loading="lazy"></div><figcaption>ফিশিং ও স্ক্যাম সতর্কতা</figcaption></figure>
+      <figure><div class="phone"><img src="img/usage.jpg" alt="স্ক্রিন টাইম" loading="lazy"></div><figcaption>স্ক্রিন টাইম রিপোর্ট</figcaption></figure>
+      <figure><div class="phone"><img src="img/timeup.jpg" alt="সময় শেষ" loading="lazy"></div><figcaption>সময় শেষ হলে সতর্কবার্তা</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2 class="rv">শুরু করবেন যেভাবে</h2>
+    <p class="sub rv">FocusGuard এখন Google Play Store-এ নেই। এটি সরাসরি APK হিসেবে দেওয়া হচ্ছে, তাই ফোন একবার জিজ্ঞেস করবে।</p>
+    <div class="steps rv">
+      <div class="step"><i>১</i><b>ডাউনলোড</b><span>"ফ্রি ডাউনলোড" বোতাম চাপুন। ফাইলটি Downloads-এ জমা হবে।</span></div>
+      <div class="step"><i>২</i><b>ইনস্টল</b><span>ফাইল খুলুন। "এই উৎস থেকে ইনস্টল" জিজ্ঞেস করলে অনুমতি দিন। Play Protect সতর্ক করলে "যেভাবেই হোক ইনস্টল" (Install anyway) বেছে নিন।</span></div>
+      <div class="step"><i>৩</i><b>সেটআপ</b><span>অ্যাপ খুলে ধাপগুলো অনুসরণ করুন। কিছু সুরক্ষার জন্য অ্যাক্সেসিবিলিটি অনুমতি লাগে, অ্যাপ নিজেই দেখিয়ে দেবে।</span></div>
+    </div>
+  </section>
+
+  <section class="offer rv">
+    <div class="mu">প্রথম</div>
+    <div class="big">৩০ দিন ফ্রি</div>
+    <ul>
+      <li>সব ফিচার খোলা, কোনো সীমা নেই</li>
+      <li>পেমেন্ট ছাড়াই শুরু করুন</li>
+      <li>ট্রায়াল শেষে চালিয়ে যেতে সাবস্ক্রিপশন</li>
+    </ul>
+    <a class="btn dl" href="https://github.com/tarekudb/focusguard-releases/releases/latest/download/FocusGuard.apk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
+      এখনই ডাউনলোড করুন
+    </a>
+  </section>
+
+  <section class="sec" id="faq">
+    <h2 class="rv">সাধারণ প্রশ্ন</h2>
+    <div class="rv" style="margin-top:20px">
+      <details><summary>অ্যাপটি কি Play Store-এ আছে?</summary><p>না, এখনো নেই। এখন সরাসরি APK হিসেবে ডাউনলোড করতে হয়। ইনস্টলের সময় ফোন সতর্কবার্তা দেখালে ওপরের ধাপ অনুসরণ করুন।</p></details>
+      <details><summary>অ্যাক্সেসিবিলিটি অনুমতি কেন লাগে?</summary><p>ব্রাউজারে অ্যাডাল্ট সাইট চেনা, মাইন্ডফুল বিরতি দেখানো ও ফোকাস মোডে অ্যাপ ব্লক করার জন্য। অ্যাপ নিজেই অনুমতি দেওয়ার ধাপ দেখিয়ে দেয়।</p></details>
+      <details><summary>আমার তথ্য কি ফোনের বাইরে যায়?</summary><p>আপনি নিজে বেছে না নিলে যায় না। যেমন কাউকে সতর্কবার্তা পাঠানোর অপশন চালু করলে তবেই সেটি যাবে।</p></details>
+      <details><summary>ট্রায়াল শেষে কী হয়?</summary><p>৩০ দিন পর সুরক্ষার ফিচারগুলো চালিয়ে যেতে সাবস্ক্রিপশন লাগবে। ফ্রি ট্রায়াল প্রতিটি ফোনে একবারই পাওয়া যায়, অ্যাপ মুছে আবার ইনস্টল করলে নতুন ট্রায়াল শুরু হয় না। সাবস্ক্রিপশন ফেরতযোগ্য নয়।</p></details>
+      <details><summary>সমস্যা হলে কোথায় জানাব?</summary><p>ইমেইল করুন: <a href="mailto:torikulislam11994@gmail.com?subject=FocusGuard%20Support">torikulislam11994@gmail.com</a></p></details>
+    </div>
+  </section>
+</header>
+
+<footer class="w">© FocusGuard · তৈরি করেছেন মুহাম্মদ তারিকুল ইসলাম</footer>
+
+<div class="bar" id="bar">
+  <span>FocusGuard · ৩০ দিন ফ্রি</span>
+  <a class="btn dl" href="https://github.com/tarekudb/focusguard-releases/releases/latest/download/FocusGuard.apk">ডাউনলোড</a>
 </div>
-<footer>© FocusGuard · তৈরি করেছেন মুহাম্মদ তারিকুল ইসলাম</footer>
 
 <script>
 (function(){
   var TRACK_URL = ""; // পরে Worker-এর /click ঠিকানা বসবে
   var s = "";
   try{ s = new URLSearchParams(location.search).get("s") || localStorage.getItem("fg_s") || ""; if(s) localStorage.setItem("fg_s", s);}catch(e){}
-  var dl = document.getElementById("dl");
-  dl.addEventListener("click", function(){
-    if(TRACK_URL){ try{ navigator.sendBeacon(TRACK_URL + "?s=" + encodeURIComponent(s || "direct")); }catch(e){} }
+  document.querySelectorAll(".dl").forEach(function(a){
+    a.addEventListener("click", function(){
+      if(TRACK_URL){ try{ navigator.sendBeacon(TRACK_URL + "?s=" + encodeURIComponent(s || "direct")); }catch(e){} }
+    });
   });
   fetch("https://api.github.com/repos/tarekudb/focusguard-releases/releases/latest")
     .then(function(r){return r.json()})
     .then(function(j){
       var a=(j.assets||[]).filter(function(x){return /\.apk$/i.test(x.name)})[0];
       if(!a) return;
-      var mb=(a.size/1048576).toFixed(1);
-      document.getElementById("ver").textContent="ভার্সন "+String(j.tag_name||"").replace(/^v/,"")+" · "+mb+" MB · Android";
+      document.getElementById("ver").textContent="ভার্সন "+String(j.tag_name||"").replace(/^v/,"")+" · "+(a.size/1048576).toFixed(1)+" MB · Android";
     }).catch(function(){});
+
+  var bar=document.getElementById("bar"), hero=document.querySelector(".hero");
+  function chk(){ bar.classList.toggle("on", hero.getBoundingClientRect().bottom < 0); }
+  addEventListener("scroll",chk,{passive:true}); chk();
+
+  var els=document.querySelectorAll(".rv");
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}})},{threshold:.12});
+    els.forEach(function(el){io.observe(el)});
+  } else els.forEach(function(el){el.classList.add("in")});
 })();
 </script>
 </body>
