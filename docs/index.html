@@ -96,6 +96,13 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0
 .step b{display:block;font-family:var(--head);font-weight:400;font-size:20px;margin-bottom:4px}
 .step span{font-size:15px;color:var(--mu);line-height:1.6;display:block}
 
+.help{margin-top:26px}
+.help h3{font-size:24px;text-align:center;color:var(--g3);margin-bottom:12px}
+.hbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px;margin:12px 0}
+.hbox>b{font-family:var(--head);font-weight:400;font-size:20px;color:var(--g3);display:block;margin-bottom:6px}
+.hbox p{margin:0 0 8px;color:var(--mu);font-size:16px}
+.hbox ol{margin:6px 0 0;padding-left:22px}
+.hbox li{margin:5px 0;font-size:16px}
 /* offer */
 .offer{margin-top:56px;border-radius:26px;padding:34px 22px;text-align:center;background:radial-gradient(circle at 50% 0%,#14c97855,transparent 60%),linear-gradient(180deg,#123b2a,#0b2318);border:1px solid #1f6b48;box-shadow:0 20px 50px #00a8592e}
 .offer .big{font-family:var(--head);font-size:clamp(46px,12vw,78px);line-height:1.1;color:var(--g2)}
@@ -246,8 +253,34 @@ footer{padding:40px 0 110px;text-align:center;color:var(--mu);font-size:14px}
     <p class="sub rv">FocusGuard এখন Google Play Store-এ নেই। এটি সরাসরি APK হিসেবে দেওয়া হচ্ছে, তাই ফোন একবার জিজ্ঞেস করবে।</p>
     <div class="steps rv">
       <div class="step"><i>১</i><b>ডাউনলোড</b><span>"ফ্রি ডাউনলোড" বোতাম চাপুন। ফাইলটি Downloads-এ জমা হবে।</span></div>
-      <div class="step"><i>২</i><b>ইনস্টল</b><span>ফাইল খুলুন। "এই উৎস থেকে ইনস্টল" জিজ্ঞেস করলে অনুমতি দিন। Play Protect সতর্ক করলে "যেভাবেই হোক ইনস্টল" (Install anyway) বেছে নিন।</span></div>
-      <div class="step"><i>৩</i><b>সেটআপ</b><span>অ্যাপ খুলে ধাপগুলো অনুসরণ করুন। কিছু সুরক্ষার জন্য অ্যাক্সেসিবিলিটি অনুমতি লাগে, অ্যাপ নিজেই দেখিয়ে দেবে।</span></div>
+      <div class="step"><i>২</i><b>ইনস্টল</b><span>ফাইল খুলুন। "এই উৎস থেকে ইনস্টল" জিজ্ঞেস করলে অনুমতি দিন। Play Protect আটকালে নিচের <a href="#help">সমাধান</a> দেখুন।</span></div>
+      <div class="step"><i>৩</i><b>সেটআপ</b><span>অ্যাপ খুলে ধাপগুলো অনুসরণ করুন। কিছু সুরক্ষার জন্য অ্যাক্সেসিবিলিটি অনুমতি লাগে। না চালু হলে নিচের <a href="#help">সমাধান</a> দেখুন।</span></div>
+    </div>
+
+    <div id="help" class="help rv">
+      <h3>ইনস্টলে সমস্যা হলে</h3>
+      <div class="hbox">
+        <b>১. Play Protect ইনস্টল আটকে দিলে</b>
+        <p>অ্যাপটি Google Play Store-এ নেই বলে Play Protect অচেনা অ্যাপ হিসেবে আটকে দিতে পারে। সমাধান: কিছুক্ষণের জন্য Play Protect বন্ধ করে ইনস্টল করুন।</p>
+        <ol>
+          <li><b>Google Play Store</b> খুলুন, ওপরে ডানে আপনার <b>প্রোফাইল ছবিতে</b> চাপুন।</li>
+          <li><b>Play Protect</b> বেছে নিন, তারপর ওপরে ডানে <b>সেটিংস (⚙)</b> আইকনে চাপুন।</li>
+          <li><b>"Scan apps with Play Protect"</b> বন্ধ করুন।</li>
+          <li>FocusGuard ইনস্টল করুন।</li>
+          <li>ইনস্টল শেষে Play Protect <b>আবার চালু</b> করে দিন।</li>
+        </ol>
+      </div>
+      <div class="hbox">
+        <b>২. অ্যাক্সেসিবিলিটি চালু না হলে ("Restricted setting" দেখালে)</b>
+        <p>নতুন Android-এ ইনস্টল করা অ্যাপের জন্য অ্যাক্সেসিবিলিটি প্রথমে আটকানো থাকে। একবার চালানোর চেষ্টা করে ব্যর্থ হলে তারপর নিচের ধাপে খুলে দিন।</p>
+        <ol>
+          <li>ফোনের <b>সেটিংস → অ্যাপস → FocusGuard</b> (App info) খুলুন।</li>
+          <li>ওপরে ডানের <b>তিন ডট (⋮)</b> মেনুতে চাপুন।</li>
+          <li><b>"Allow restricted settings"</b> চাপুন এবং নিশ্চিত করুন।</li>
+          <li>এবার <b>সেটিংস → অ্যাক্সেসিবিলিটি → FocusGuard</b> খুলে চালু করুন।</li>
+        </ol>
+        <span class="note">তিন ডটে "Allow restricted settings" না দেখালে আগে অ্যাপ থেকে অ্যাক্সেসিবিলিটি চালু করার চেষ্টা করুন, আটকে গেলে তারপর মেনুটি আসবে। কিছু ফোনে এটি দেখা যায় না, তখন সরাসরি অ্যাক্সেসিবিলিটিতে চালু হয়।</span>
+      </div>
     </div>
   </section>
 
