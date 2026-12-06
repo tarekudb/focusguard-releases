@@ -320,12 +320,19 @@ footer{padding:40px 0 110px;text-align:center;color:var(--mu);font-size:14px}
 
 <script>
 (function(){
-  var TRACK_URL = ""; // পরে Worker-এর /click ঠিকানা বসবে
+  var HUB = "https://fg-hub.torikulislam5995.workers.dev/hit";
   var s = "";
   try{ s = new URLSearchParams(location.search).get("s") || localStorage.getItem("fg_s") || ""; if(s) localStorage.setItem("fg_s", s);}catch(e){}
+  function hit(ev){
+    try{
+      var u = HUB + "?e=" + ev + "&s=" + encodeURIComponent(s || "direct");
+      if(navigator.sendBeacon) navigator.sendBeacon(u); else fetch(u,{keepalive:true,mode:"no-cors"});
+    }catch(e){}
+  }
+  try{ if(!sessionStorage.getItem("fg_v")){ sessionStorage.setItem("fg_v","1"); hit("view"); } }catch(e){ hit("view"); }
   document.querySelectorAll(".dl").forEach(function(a){
     a.addEventListener("click", function(){
-      if(TRACK_URL){ try{ navigator.sendBeacon(TRACK_URL + "?s=" + encodeURIComponent(s || "direct")); }catch(e){} }
+      hit("dl");
     });
   });
   fetch("https://api.github.com/repos/tarekudb/focusguard-releases/releases/latest")
