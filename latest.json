@@ -1,7 +1,7 @@
 {
- "code": 103,
- "name": "1.103",
- "notes": "Support: send a message from Settings and see replies inside the app",
- "notes_bn": "সাপোর্ট: সেটিংস থেকে বার্তা পাঠান এবং উত্তর অ্যাপের ভেতরেই দেখুন",
- "sha256": "154b75f5c08488483d450bcc53f96f733ad35f5c5106a6eba8fa3bcfe512ff04"
+ "code": 106,
+ "name": "1.106",
+ "notes": "Mindful ring now re-checks itself so it no longer misses or appears late after the app restarts. Redmi/MIUI: battery exemption permission added so background run stays on. Premium page, locked card and About now list all premium features, with new ones marked.",
+ "notes_bn": "মাইন্ডফুল রিং এখন নিজে থেকে বারবার যাচাই করে, তাই অ্যাপ রিস্টার্টের পরও আর মিস হয় না বা দেরিতে আসে না। Redmi/MIUI-তে ব্যাটারি ছাড়ের অনুমতি যুক্ত হয়েছে, যাতে ব্যাকগ্রাউন্ডে চালু থাকে। প্রিমিয়াম পাতা, লক-কার্ড ও এবাউটে সব প্রিমিয়াম ফিচার দেখানো হয়েছে, নতুনগুলো চিহ্নিত।",
+ "sha256": "4b3cf2680baf8a4c21286cacdf93df3cca0e5f703ab9317e6fcae283a3a23b5f"
 }
