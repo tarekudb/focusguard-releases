@@ -1,7 +1,7 @@
 {
- "code": 106,
- "name": "1.106",
- "notes": "Mindful ring now re-checks itself so it no longer misses or appears late after the app restarts. Redmi/MIUI: battery exemption permission added so background run stays on. Premium page, locked card and About now list all premium features, with new ones marked.",
- "notes_bn": "মাইন্ডফুল রিং এখন নিজে থেকে বারবার যাচাই করে, তাই অ্যাপ রিস্টার্টের পরও আর মিস হয় না বা দেরিতে আসে না। Redmi/MIUI-তে ব্যাটারি ছাড়ের অনুমতি যুক্ত হয়েছে, যাতে ব্যাকগ্রাউন্ডে চালু থাকে। প্রিমিয়াম পাতা, লক-কার্ড ও এবাউটে সব প্রিমিয়াম ফিচার দেখানো হয়েছে, নতুনগুলো চিহ্নিত।",
- "sha256": "4b3cf2680baf8a4c21286cacdf93df3cca0e5f703ab9317e6fcae283a3a23b5f"
+ "code": 107,
+ "name": "1.107",
+ "notes": "Bugfix: the 30-minute phone lock no longer starts when adult words appear in a web page text box (for example while typing in a website); the phone lock now starts only when an adult keyword is in the browser address bar. Mindful ring timing and Redmi/MIUI background-run improvements. Premium page, About and locked card now list all premium features, with new ones marked.",
+ "notes_bn": "বাগফিক্স: ওয়েব পেজের লেখার বক্সে (যেমন কোনো ওয়েবসাইটে টাইপ করার সময়) অ্যাডাল্ট শব্দ এলে আর ৩০ মিনিটের ফোন লক হবে না; এখন শুধু ব্রাউজারের ঠিকানা-বারে অ্যাডাল্ট কী-ওয়ার্ড ধরা পড়লেই ফোন লক হবে। মাইন্ডফুল রিংয়ের সময় ও Redmi/MIUI-তে ব্যাকগ্রাউন্ডে চলার উন্নতি। প্রিমিয়াম পাতা, এবাউট ও লক-কার্ডে সব প্রিমিয়াম ফিচার দেখানো হয়েছে, নতুনগুলো চিহ্নিত।",
+ "sha256": "a22a986aa12172d01d57db5697c300bdf2d91699ef66fe4b68a228dea76655bc"
 }
