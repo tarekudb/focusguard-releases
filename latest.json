@@ -1,7 +1,7 @@
 {
- "code": 108,
- "name": "1.108",
- "notes": "Bugfix: the wrongly-blocked-site report now also checks the ad block and phishing lists and tells you which list a site is in, instead of wrongly saying it is not on any list.",
- "notes_bn": "বাগফিক্স: ভুল-ব্লক হওয়া সাইটের রিপোর্ট এখন বিজ্ঞাপন ও ফিশিং তালিকাও যাচাই করে এবং সাইটটি কোন তালিকায় আছে তা জানায়। আগে এই দুই তালিকায় থাকলেও ভুলভাবে বলত 'কোনো তালিকায় নেই'।",
- "sha256": "77a64d56a71fa57ea6b9611d758ede29ea77d770ce597e16d5001fdc53e0ff97"
+ "code": 109,
+ "name": "1.109",
+ "notes": "Bugfix: ttsmaker.com was wrongly blocked by the ad block list and now opens normally. Ad blocking can now be turned off right away, without the 60-minute wait. Other protections and their waiting rules are unchanged.",
+ "notes_bn": "বাগফিক্স: ttsmaker.com বিজ্ঞাপন ব্লক তালিকায় ভুলে আটকে যেত, এখন স্বাভাবিকভাবে খোলে। বিজ্ঞাপন ব্লক এখন ৬০ মিনিট অপেক্ষা ছাড়াই সঙ্গে সঙ্গে বন্ধ করা যায়। অন্যান্য সুরক্ষা ও তাদের অপেক্ষার নিয়ম আগের মতোই আছে।",
+ "sha256": "dfca4a06b67a370722a117d2e79d0404448552d5a857350e319064bfd14b6047"
 }
