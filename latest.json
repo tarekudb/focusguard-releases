@@ -1,7 +1,7 @@
 {
- "code": 107,
- "name": "1.107",
- "notes": "Bugfix: the 30-minute phone lock no longer starts when adult words appear in a web page text box (for example while typing in a website); the phone lock now starts only when an adult keyword is in the browser address bar. Mindful ring timing and Redmi/MIUI background-run improvements. Premium page, About and locked card now list all premium features, with new ones marked.",
- "notes_bn": "বাগফিক্স: ওয়েব পেজের লেখার বক্সে (যেমন কোনো ওয়েবসাইটে টাইপ করার সময়) অ্যাডাল্ট শব্দ এলে আর ৩০ মিনিটের ফোন লক হবে না; এখন শুধু ব্রাউজারের ঠিকানা-বারে অ্যাডাল্ট কী-ওয়ার্ড ধরা পড়লেই ফোন লক হবে। মাইন্ডফুল রিংয়ের সময় ও Redmi/MIUI-তে ব্যাকগ্রাউন্ডে চলার উন্নতি। প্রিমিয়াম পাতা, এবাউট ও লক-কার্ডে সব প্রিমিয়াম ফিচার দেখানো হয়েছে, নতুনগুলো চিহ্নিত।",
- "sha256": "a22a986aa12172d01d57db5697c300bdf2d91699ef66fe4b68a228dea76655bc"
+ "code": 108,
+ "name": "1.108",
+ "notes": "Bugfix: the wrongly-blocked-site report now also checks the ad block and phishing lists and tells you which list a site is in, instead of wrongly saying it is not on any list.",
+ "notes_bn": "বাগফিক্স: ভুল-ব্লক হওয়া সাইটের রিপোর্ট এখন বিজ্ঞাপন ও ফিশিং তালিকাও যাচাই করে এবং সাইটটি কোন তালিকায় আছে তা জানায়। আগে এই দুই তালিকায় থাকলেও ভুলভাবে বলত 'কোনো তালিকায় নেই'।",
+ "sha256": "77a64d56a71fa57ea6b9611d758ede29ea77d770ce597e16d5001fdc53e0ff97"
 }
