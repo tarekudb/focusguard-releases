@@ -1,7 +1,7 @@
 {
- "code": 109,
- "name": "1.109",
- "notes": "Bugfix: ttsmaker.com was wrongly blocked by the ad block list and now opens normally. Ad blocking can now be turned off right away, without the 60-minute wait. Other protections and their waiting rules are unchanged.",
- "notes_bn": "বাগফিক্স: ttsmaker.com বিজ্ঞাপন ব্লক তালিকায় ভুলে আটকে যেত, এখন স্বাভাবিকভাবে খোলে। বিজ্ঞাপন ব্লক এখন ৬০ মিনিট অপেক্ষা ছাড়াই সঙ্গে সঙ্গে বন্ধ করা যায়। অন্যান্য সুরক্ষা ও তাদের অপেক্ষার নিয়ম আগের মতোই আছে।",
- "sha256": "dfca4a06b67a370722a117d2e79d0404448552d5a857350e319064bfd14b6047"
+ "code": 110,
+ "name": "1.110",
+ "notes": "Bugfix: The phone no longer locks by mistake when a link or page text contains an adult word. The 30-minute lock now happens only when the browser address bar shows an adult keyword or site. Added more detail to the log to find the cause faster.",
+ "notes_bn": "বাগফিক্স: কোনো লিংক বা পেজের লেখায় এডাল্ট শব্দ থাকলে ভুলবশত আর ফোন লক হবে না। ব্রাউজারের এড্রেস বারে এডাল্ট কী-ওয়ার্ড বা সাইট সনাক্ত হলেই কেবল ৩০ মিনিটের লক হবে। কারণ দ্রুত খুঁজে পেতে লগে বাড়তি তথ্য যোগ করা হয়েছে।",
+ "sha256": "9be65e977a1c728bab58b3d843bbd9049e404fba53ff77369449ae4c374d8bed"
 }
