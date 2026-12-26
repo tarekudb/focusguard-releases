@@ -1,7 +1,7 @@
 {
- "code": 110,
- "name": "1.110",
- "notes": "Bugfix: The phone no longer locks by mistake when a link or page text contains an adult word. The 30-minute lock now happens only when the browser address bar shows an adult keyword or site. Added more detail to the log to find the cause faster.",
- "notes_bn": "বাগফিক্স: কোনো লিংক বা পেজের লেখায় এডাল্ট শব্দ থাকলে ভুলবশত আর ফোন লক হবে না। ব্রাউজারের এড্রেস বারে এডাল্ট কী-ওয়ার্ড বা সাইট সনাক্ত হলেই কেবল ৩০ মিনিটের লক হবে। কারণ দ্রুত খুঁজে পেতে লগে বাড়তি তথ্য যোগ করা হয়েছে।",
- "sha256": "9be65e977a1c728bab58b3d843bbd9049e404fba53ff77369449ae4c374d8bed"
+ "code": 112,
+ "name": "1.112",
+ "notes": "Cyber Attack Intercept: Malware domains from the open URLhaus list are now blocked together with phishing sites. New-app watch warns about apps installed from outside a store that ask for dangerous powers. Bank shield warns when another app draws over a banking app, an unknown accessibility service is on, or a user certificate or Wi-Fi proxy is present. Warnings only; nothing is removed automatically. Bugfix: address-bar adult lock is now stricter.",
+ "notes_bn": "সাইবার হামলা প্রতিহত: ওপেন URLhaus তালিকা থেকে ক্ষতিকর (ম্যালওয়্যার) ডোমেইন এখন ফিশিং সাইটের সঙ্গে ব্লক হবে। স্টোরের বাইরে থেকে ইনস্টল হওয়া ও বিপজ্জনক ক্ষমতা চাওয়া নতুন অ্যাপ নিয়ে সতর্কতা। ব্যাংকিং অ্যাপের ওপর অন্য অ্যাপ ভাসলে, অচেনা অ্যাক্সেসিবিলিটি সার্ভিস চালু থাকলে, বা ইউজার সার্টিফিকেট/Wi-Fi প্রক্সি থাকলে সতর্কতা। শুধু সতর্কতা দেওয়া হয়, কিছু নিজে থেকে মোছা হয় না। বাগফিক্স: এড্রেস বারের এডাল্ট লক আরও কঠোর করা হয়েছে।",
+ "sha256": "1632877f5b0133f288b621ccfe35df6d616eaa2c619488a983eb2f1cb8476765"
 }
