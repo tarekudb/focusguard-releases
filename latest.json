@@ -1,7 +1,7 @@
 {
- "code": 112,
- "name": "1.112",
- "notes": "Cyber Attack Intercept: Malware domains from the open URLhaus list are now blocked together with phishing sites. New-app watch warns about apps installed from outside a store that ask for dangerous powers. Bank shield warns when another app draws over a banking app, an unknown accessibility service is on, or a user certificate or Wi-Fi proxy is present. Warnings only; nothing is removed automatically. Bugfix: address-bar adult lock is now stricter.",
- "notes_bn": "সাইবার হামলা প্রতিহত: ওপেন URLhaus তালিকা থেকে ক্ষতিকর (ম্যালওয়্যার) ডোমেইন এখন ফিশিং সাইটের সঙ্গে ব্লক হবে। স্টোরের বাইরে থেকে ইনস্টল হওয়া ও বিপজ্জনক ক্ষমতা চাওয়া নতুন অ্যাপ নিয়ে সতর্কতা। ব্যাংকিং অ্যাপের ওপর অন্য অ্যাপ ভাসলে, অচেনা অ্যাক্সেসিবিলিটি সার্ভিস চালু থাকলে, বা ইউজার সার্টিফিকেট/Wi-Fi প্রক্সি থাকলে সতর্কতা। শুধু সতর্কতা দেওয়া হয়, কিছু নিজে থেকে মোছা হয় না। বাগফিক্স: এড্রেস বারের এডাল্ট লক আরও কঠোর করা হয়েছে।",
- "sha256": "1632877f5b0133f288b621ccfe35df6d616eaa2c619488a983eb2f1cb8476765"
+ "code": 115,
+ "name": "1.115",
+ "notes": "Cyber Attack Intercept: the phishing card is now Cyber Attack Intercept. It blocks phishing, scam and malware sites (open URLhaus list), warns about suspicious new apps installed from outside a store, and warns when another app draws over a banking app, an unknown accessibility service is on, or a user certificate or Wi-Fi proxy is present. Warnings only; nothing is removed automatically. Bugfix: the Community tab Recent updates card now follows the release notes automatically.",
+ "notes_bn": "সাইবার হামলা প্রতিহত: ফিশিং কার্ডটি এখন সাইবার হামলা প্রতিহত। এটি ফিশিং, স্ক্যাম ও ম্যালওয়্যার সাইট ব্লক করে (ওপেন URLhaus তালিকা), স্টোরের বাইরে থেকে আসা সন্দেহজনক নতুন অ্যাপ নিয়ে সতর্ক করে, এবং ব্যাংকিং অ্যাপের ওপর অন্য অ্যাপ ভাসলে, অচেনা অ্যাক্সেসিবিলিটি সার্ভিস চালু থাকলে, বা ইউজার সার্টিফিকেট/Wi-Fi প্রক্সি থাকলে সতর্ক করে। শুধু সতর্কতা দেওয়া হয়, কিছু নিজে থেকে মোছা হয় না। বাগফিক্স: কমিউনিটি ট্যাবের সাম্প্রতিক আপডেট কার্ড এখন রিলিজ নোট অনুযায়ী নিজে থেকে বদলায়।",
+ "sha256": "42e08221513de6145ae9eb11e099af3c39d445c2d2cdeff5a0f1a9d1687e758a"
 }
