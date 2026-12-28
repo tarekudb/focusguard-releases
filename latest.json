@@ -1,7 +1,7 @@
 {
- "code": 117,
- "name": "1.117",
- "notes": "Bugfix: news portals such as dailyamardesh.com are no longer blocked by mistake. Block lists now use a reviewed allowlist, and the 30-minute adult lock now reacts only to the address bar.",
- "notes_bn": "বাগফিক্স: dailyamardesh.com-এর মতো নিউজ পোর্টাল ভুলে ব্লক হবে না। ব্লক তালিকায় এখন যাচাই করা অ্যালাউলিস্ট কাজ করে, আর ৩০ মিনিটের এডাল্ট লক শুধু অ্যাড্রেস বারে কাজ করবে।",
- "sha256": "9587669dda068f88859a9dcf7955f883feb06d93df01f69e9e840815b1507d73"
+ "code": 119,
+ "name": "1.119",
+ "notes": "Bugfix: the harmful-site (malware) list now downloads again from working mirrors. The app now records in its log why the DNS filter did not start after a restart (premium expired, switches off, or VPN permission missing).",
+ "notes_bn": "বাগফিক্স: ক্ষতিকর সাইটের (ম্যালওয়্যার) তালিকা আবার চালু মিরর থেকে ডাউনলোড হবে। রিস্টার্টের পর DNS ফিল্টার কেন চালু হয়নি (প্রিমিয়ামের মেয়াদ শেষ, সুইচ বন্ধ বা ভিপিএন অনুমতি নেই), অ্যাপ এখন তা লগে লিখবে।",
+ "sha256": "20728ef8e15e2e4ef1176d94c6b95c0da0f747c0628fc6edc717907f8a5b896b"
 }
